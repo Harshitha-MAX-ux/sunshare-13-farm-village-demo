@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c302a">
+  <title>SunShare Campus | Live irrigation demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Back to SunShare Campus overview">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span><strong>sunshare<span class="brand-dot">.</span></strong><small>CAMPUS WATERING CONCEPT</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#system">System map</a>
+        <a href="#demo">Live demo</a>
+        <a href="#records">Usage record</a>
+      </nav>
+      <span class="demo-badge"><i></i> INTERACTIVE CONCEPT DEMO</span>
+    </header>
+    <main id="top">
+      <section id="demo" class="section-block demo-section">
+        <div class="section-head">
+          <div><p class="eyebrow">TRY A REQUEST</p><h2>See one watering turn <em>move through the system.</em></h2></div>
+          <p class="section-aside">This browser demo simulates the request, valve, pump and meter. It sends no real SMS and controls no physical equipment.</p>
+        </div>
+        <div class="demo-grid">
+          <section class="request-panel panel" aria-labelledby="requestTitle">
+            <div class="panel-title"><div><span class="step-num">01</span><h3 id="requestTitle">Staff request</h3></div><span class="panel-tag">GSM CONCEPT</span></div>
+            <p class="panel-help">Choose a zone and options. One click requests the turn, animates delivery and records the meter.</p>
+            <label for="zoneSelect">Garden zone</label>
+            <select id="zoneSelect">
+              <option value="main-garden">Main building garden</option>
+              <option value="main-entrance">Main building entrance</option>
+              <option value="kutira">Near Kutira</option>
+              <option value="ground">Near ground</option>
+              <option value="bus-stand">Near bus stand</option>
+              <option value="hospital-block">Near hospital block</option>
+            </select>
+            <label for="channelSelect">Request channel</label>
+            <select id="channelSelect"><option value="SMS">SMS request</option><option value="Missed call">Missed call</option></select>
+            <label for="amountSelect">Illustrative demo volume</label>
+            <select id="amountSelect"><option value="100">100 L · demo only</option><option value="200" selected>200 L · demo only</option><option value="300">300 L · demo only</option></select>
+            <div class="sms-preview"><div class="sms-preview-head"><span></span> SIMULATED GSM MESSAGE</div><code id="messagePreview">WATER INDOOR 200L</code></div>
+            <button class="button button-primary full" id="requestButton" type="button"><span>⌁</span> Simulate watering turn</button>
+            <div class="request-status" id="requestStatus" role="status">Choose a zone, then click Simulate watering turn.</div>
+            <div class="control-actions"><button class="button button-text" id="cancelButton" type="button" disabled>Cancel request</button></div>
+          </section>
+
+          <section class="live-panel panel" aria-labelledby="liveTitle">
+            <div class="panel-title"><div><span class="step-num">02</span><h3 id="liveTitle">Simulated delivery</h3></div><span class="state-pill" id="pumpState"><i></i> STANDBY</span></div>
+            <div class="live-map-wrap">
+              <div class="live-map" id="liveMap">
+                <div class="live-sun"><span>☀</span></div>
+                <div class="live-solar"><span></span><span></span><span></span><span></span><span></span><span></span><b>SOLAR</b></div>
+                <div class="live-source-label">CAMPUS-APPROVED SOURCE<br><small>to be confirmed</small></div>
+                <div class="live-tank"><span class="tank-fill"></span><b>OPTIONAL<br>TANK</b></div>
+                <div class="live-pump"><span>SS</span><b>PUMP</b></div>
+                <div class="live-main-pipe"><span class="flow-arrow">›</span></div>
+                <div class="live-branches">
+                  <div class="live-zone" data-zone="main-garden"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>MAIN GARDEN</b><small>building</small></div>
+                  <div class="live-zone" data-zone="main-entrance"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>MAIN ENTRANCE</b><small>garden</small></div>
+                  <div class="live-zone" data-zone="kutira"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>NEAR KUTIRA</b><small>garden</small></div>
+                  <div class="live-zone" data-zone="ground"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>NEAR GROUND</b><small>garden</small></div>
+                  <div class="live-zone" data-zone="bus-stand"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>NEAR BUS STAND</b><small>garden</small></div>
+                  <div class="live-zone" data-zone="hospital-block"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>NEAR HOSPITAL</b><small>block</small></div>
+                </div>
+                <div class="live-gsm">GSM <span>⌁</span><small>request signal</small></div>
+              </div>
+              <div class="progress-wrap"><div class="progress-label"><span id="progressText">No active watering request</span><strong id="progressPercent">0%</strong></div><div class="progress-track"><span id="progressBar"></span></div></div>
+            </div>
+            <div class="live-metrics"><div><small>SELECTED ZONE</small><strong id="selectedZoneReadout">Main building garden</strong></div><div><small>DEMO DELIVERY</small><strong><span id="deliveredReadout">0</span> <small>L</small></strong></div><div><small>LAST DELIVERY</small><strong id="lastReading">—</strong></div></div>
+          </section>
+
+          <section id="records" class="record-panel panel" aria-labelledby="recordsTitle">
+            <div class="panel-title"><div><span class="step-num">03</span><h3 id="recordsTitle">Usage record</h3></div><button class="button button-text clear-button" id="clearLogButton" type="button">Clear log</button></div>
+            <div class="record-summary"><div><small>DEMO WATER DELIVERED</small><strong><span id="totalLitres">0</span><small> L</small></strong></div><div class="droplet">●</div></div>
+            <div class="zone-totals" id="zoneTotals"></div>
+            <div class="activity-heading"><strong>Recent activity</strong><span>SIMULATED</span></div>
+            <ul class="activity-list" id="activityList" aria-live="polite"><li class="empty-log">A simulated request and meter record will appear here.</li></ul>
+            <div class="record-note"><b>How GSM fits:</b> a real GSM module would pass a registered staff SMS or call request to a controller. This demo only shows that flow on screen.</div>
+          </section>
+        </div>
+      </section>
+
+
+      <div class="disclaimer"><span>i</span><p><strong>Concept simulation only.</strong> The request, pump, water flow and meter are animated in this page. No real GSM messages or irrigation equipment are connected; confirm campus approval, water quality and safe pipe routes before any physical pilot.</p></div>
+    </main>
+    <footer><span>SUNSHARE CAMPUS · CONCEPT DEMO</span><a href="index.html">Back to overview ↑</a></footer>
+  </div>
+</body>
+</html>
