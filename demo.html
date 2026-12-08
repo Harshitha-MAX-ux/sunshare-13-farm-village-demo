@@ -2,94 +2,95 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f8f2">
-  <meta name="description" content="Explore the interactive SunShare village solar irrigation and metered water demo.">
-  <title>SunShare Demo — Village water system</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c302a">
+  <title>SunShare Campus | Live irrigation demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
-<body class="demo-page">
-  <div class="demo-banner"><span class="pulse-dot"></span> INTERACTIVE CONCEPT DEMO <span class="banner-divider">·</span> Real hardware is not connected</div>
-  <header class="topbar">
-    <a class="brand" href="index.html" aria-label="SunShare home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="27" cy="12" r="7" fill="currentColor"/><path d="M5 27c6-8 12-8 18 0s10 8 15 0v6H5z" fill="currentColor"/><path d="M8 24c4-5 8-5 12 0" fill="none" stroke="#f7f8f2" stroke-width="2" stroke-linecap="round"/></svg></span><span>sunshare<span class="brand-period">.</span><small>POWERING EVERY DROP</small></span></a>
-    <nav class="nav-links" aria-label="Demo navigation"><a href="index.html#how">How it works</a><a href="#simulator" aria-current="page">Live simulation</a><a href="#hardware">Hardware plan</a></nav>
-    <a class="nav-cta" href="index.html">← Back to SunShare</a>
-  </header>
-  <main>
-    <section class="demo-page-intro wrap">
-      <a class="back-link" href="index.html">← Back to the idea</a>
-      <div class="eyebrow"><span class="eyebrow-line"></span> THE VILLAGE SYSTEM · SIMULATED</div>
-      <h1>One village.<br><span>13 connected farms.</span></h1>
-      <p>All 13 households share one community solar array, battery, tank and pump network. Each farm has a registered phone, its own valve and meter. One missed call identifies the owner and routes water only to that farm.</p>
-      <div class="demo-page-note"><span>▶</span> This interactive model runs in your browser. It does not connect to a real phone network, pump, battery, valve, or water meter.</div>
-    </section><section class="sim-section" id="simulator">
-      <div class="wrap">
-        <div class="sim-heading"><div><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> TAKE IT FOR A SPIN</div><h2>See the system<br><span>come to life.</span></h2><p>Solar charges the battery. A registered farmer’s missed call requests a turn. The system checks available energy and water before opening that farm’s valve.</p></div><div class="demo-time"><span class="live-dot"></span><span>DEMO TIME</span><b>1 system hour = 5 seconds</b></div></div>
-        <div class="dashboard-grid">
-          <section class="panel farmer-panel" aria-labelledby="farmer-title">
-            <div class="panel-top"><div><div class="panel-kicker">01 / FARMER ACCESS</div><h3 id="farmer-title">13 registered owners</h3></div><span class="panel-icon">✆</span></div>
-            <div class="farmer-select"><span>SELECT THE CALLING FARM OWNER</span><div class="farmer-grid" id="farmerList" aria-label="Thirteen registered farm owners"></div></div>
-            <div class="phone-shell"><div class="phone-notch"></div><div class="phone-top"><span id="phoneFarmer">Ramesh</span><span class="phone-signal">● ● ●</span></div><div class="phone-screen" id="scr" aria-live="polite"></div><div class="phone-hint">SIMULATED BASIC PHONE</div></div>
-            <div class="phone-controls"><button id="call" class="button button-primary" type="button"><span>☎</span> Give missed call · request 600 L</button><form class="sms-form" id="smsForm"><label class="sr-only" for="txt">Type an SMS command</label><input id="txt" placeholder="Custom request: ON 2" autocomplete="off"><button id="send" type="submit" aria-label="Send SMS">↑</button></form><button class="sensor-link" id="dry" type="button"><span>◌</span> Simulate a dry field <b>→</b></button></div>
-            <div class="panel-footnote">One missed call requests the pre-agreed 600 L turn. GSM matches the registered caller to one farm and opens only that farm’s valve. Unknown numbers are rejected. Use SMS <b>ON 2</b> for 1,200 L.</div>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Back to SunShare Campus overview">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span><strong>sunshare<span class="brand-dot">.</span></strong><small>CAMPUS WATERING CONCEPT</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#system">System map</a>
+        <a href="#demo">Live demo</a>
+        <a href="#records">Usage record</a>
+      </nav>
+      <span class="demo-badge"><i></i> INTERACTIVE CONCEPT DEMO</span>
+    </header>
+    <main id="top">
+      <section id="demo" class="section-block demo-section">
+        <div class="section-head">
+          <div><p class="eyebrow">TRY A REQUEST</p><h2>See one watering turn <em>move through the system.</em></h2></div>
+          <p class="section-aside">This browser demo simulates the request, valve, pump and meter. It sends no real SMS and controls no physical equipment.</p>
+        </div>
+        <div class="demo-grid">
+          <section class="request-panel panel" aria-labelledby="requestTitle">
+            <div class="panel-title"><div><span class="step-num">01</span><h3 id="requestTitle">Staff request</h3></div><span class="panel-tag">GSM CONCEPT</span></div>
+            <p class="panel-help">Choose a zone and options. One click requests the turn, animates delivery and records the meter.</p>
+            <label for="zoneSelect">Garden zone</label>
+            <select id="zoneSelect">
+              <option value="main-garden">Main building garden</option>
+              <option value="main-entrance">Main building entrance</option>
+              <option value="kutira">Near Kutira</option>
+              <option value="ground">Near ground</option>
+              <option value="bus-stand">Near bus stand</option>
+              <option value="hospital-block">Near hospital block</option>
+            </select>
+            <label for="channelSelect">Request channel</label>
+            <select id="channelSelect"><option value="SMS">SMS request</option><option value="Missed call">Missed call</option></select>
+            <label for="amountSelect">Illustrative demo volume</label>
+            <select id="amountSelect"><option value="100">100 L · demo only</option><option value="200" selected>200 L · demo only</option><option value="300">300 L · demo only</option></select>
+            <div class="sms-preview"><div class="sms-preview-head"><span></span> SIMULATED GSM MESSAGE</div><code id="messagePreview">WATER INDOOR 200L</code></div>
+            <button class="button button-primary full" id="requestButton" type="button"><span>⌁</span> Simulate watering turn</button>
+            <div class="request-status" id="requestStatus" role="status">Choose a zone, then click Simulate watering turn.</div>
+            <div class="control-actions"><button class="button button-text" id="cancelButton" type="button" disabled>Cancel request</button></div>
           </section>
 
-          <section class="panel pump-panel" aria-labelledby="pump-title">
-            <div class="panel-top"><div><div class="panel-kicker">02 / SHARED VILLAGE NETWORK</div><h3 id="pump-title">One system · 13 farms</h3></div><span class="system-status" id="systemStatus"><i></i> READY</span></div>
-            <div class="pump-scene">
-              <svg id="villageMap" viewBox="0 0 780 520" role="img" aria-label="One shared solar, battery, controller, tank and pump network connected to thirteen farms">
-                <defs><linearGradient id="villageSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dcefe8"/><stop offset="1" stop-color="#f5f0dc"/></linearGradient></defs>
-                <rect width="780" height="470" rx="14" fill="url(#villageSky)"/><circle id="sceneSun" cx="715" cy="53" r="25" fill="#f3c75f"/><path d="M0 195q120-40 240 0t250 0 290-5v280H0z" fill="#cadbaa"/><path d="M0 262q170-65 340 0t440-8v216H0z" fill="#94b27d"/>
-                <g class="energy-wiring"><path d="M140 83h63M286 83h55M425 83h10" fill="none" stroke="#d8ad46" stroke-width="4" stroke-dasharray="5 6"/><circle cx="191" cy="83" r="4" fill="#e6bd59"/><circle cx="315" cy="83" r="4" fill="#e6bd59"/></g>
-                <g class="village-asset solar-asset"><path d="m36 45 100-15 10 42-100 15z" fill="#254f56"/><path d="m53 47 4 33m30-38 4 32m30-37 4 32M43 58l102-15M46 72l102-15" stroke="#75b5ab" stroke-width="2"/><path d="M77 88v21m43-27v27" stroke="#557260" stroke-width="5"/><text x="87" y="123" text-anchor="middle">SOLAR ARRAY</text><text x="87" y="137" text-anchor="middle" class="asset-sub">2.4 kWp · community owned</text></g>
-                <g class="village-asset battery-asset"><rect x="203" y="43" width="83" height="62" rx="9" fill="#315d4d"/><rect x="214" y="55" width="61" height="34" rx="5" fill="#d9ead8"/><rect x="285" y="61" width="5" height="25" rx="2" fill="#315d4d"/><text x="244" y="77" text-anchor="middle" class="battery-svg-text" id="batterySvgText">60%</text><text x="244" y="123" text-anchor="middle">BATTERY BANK</text><text x="244" y="137" text-anchor="middle" class="asset-sub">8 kWh · protected reserve</text></g>
-                <g class="village-asset controller-asset"><rect x="343" y="44" width="82" height="62" rx="10" fill="#497b57"/><circle cx="359" cy="60" r="4" fill="#91cf82"/><path d="M357 80h51M357 88h34" stroke="#dceadd" stroke-width="4" stroke-linecap="round"/><text x="384" y="123" text-anchor="middle">GSM + CONTROLLER</text><text x="384" y="137" text-anchor="middle" class="asset-sub">Caller ID · interlocks</text></g>
-                <g class="village-asset pump-asset"><rect x="435" y="49" width="45" height="58" rx="10" fill="#315d4d"/><circle cx="457" cy="70" r="12" fill="#d6e7d4"/><path id="pumpRotor" d="M457 61v18m-9-9h18" stroke="#477a52" stroke-width="3" stroke-linecap="round"/><circle id="pumpIndicator" cx="469" cy="58" r="4" fill="#91a497"/><text x="457" y="123" text-anchor="middle">SOLAR PUMP</text><text x="457" y="137" text-anchor="middle" class="asset-sub">0.8 kW · safe stop</text></g>
-                <g class="village-asset tank-asset"><rect x="534" y="43" width="77" height="81" rx="12" fill="#f5f8e9" stroke="#547c60" stroke-width="4"/><rect x="539" y="88" width="67" height="30" id="tankFill" fill="#7bc5d0"/><path d="M539 88h67" stroke="#fff" stroke-width="3"/><text x="572" y="72" text-anchor="middle" class="tank-svg-label">SHARED TANK</text><text x="572" y="145" text-anchor="middle">12,000 L BUFFER</text></g>
-                <path d="M480 91h54" id="pumpToTank" class="water-pipe" fill="none" stroke="#5797a3" stroke-width="8" stroke-linecap="round"/><path d="M572 124v128" id="sourcePipe" class="water-pipe" fill="none" stroke="#5797a3" stroke-width="8" stroke-linecap="round"/>
-                <path d="M34 252H746" id="mainLine" class="main-line" fill="none" stroke="#538b96" stroke-width="10" stroke-linecap="round"/>
-                <g id="farmBranches"></g><g id="farmNodes"></g>
-                <g class="map-meter"><rect x="600" y="266" width="84" height="22" rx="10" fill="#fffdf4" stroke="#b7cdb8"/><text x="642" y="281" text-anchor="middle" id="meterRead">0 L today</text></g>
-                <g class="map-labels"><text x="389" y="500" text-anchor="middle" id="st">Ready · waiting for a registered farmer call</text></g>
-              </svg>
-            </div>            <div class="pump-controls"><label for="tod">SOLAR CONDITIONS</label><select id="tod"><option value="sun">☀ Full sun</option><option value="cloud">☁ Cloudy</option><option value="night">☾ Night</option></select><button id="refillTank" class="button button-ghost" type="button">＋ Refill tank · 600 L</button><button id="rst" class="button button-ghost" type="button">↻ Reset</button></div>
-            <div class="pump-readouts"><div><span>WATER FLOW</span><b>600 <small>L / hour</small></b></div><div><span>SOLAR ARRAY</span><b id="solarOutput">1.6 <small>kW now</small></b></div><div><span>PUMP DRAW</span><b>0.8 <small>kW</small></b></div><div><span>ENERGY MODE</span><b id="modeText">Solar + battery</b></div></div>
+          <section class="live-panel panel" aria-labelledby="liveTitle">
+            <div class="panel-title"><div><span class="step-num">02</span><h3 id="liveTitle">Simulated delivery</h3></div><span class="state-pill" id="pumpState"><i></i> STANDBY</span></div>
+            <div class="live-map-wrap">
+              <div class="live-map" id="liveMap">
+                <div class="live-sun"><span>☀</span></div>
+                <div class="live-solar"><span></span><span></span><span></span><span></span><span></span><span></span><b>SOLAR</b></div>
+                <div class="live-source-label">CAMPUS-APPROVED SOURCE<br><small>to be confirmed</small></div>
+                <div class="live-tank"><span class="tank-fill"></span><b>OPTIONAL<br>TANK</b></div>
+                <div class="live-pump"><span>SS</span><b>PUMP</b></div>
+                <div class="live-main-pipe"><span class="flow-arrow">›</span></div>
+                <div class="live-branches">
+                  <div class="live-zone" data-zone="main-garden"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>MAIN GARDEN</b><small>building</small></div>
+                  <div class="live-zone" data-zone="main-entrance"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>MAIN ENTRANCE</b><small>garden</small></div>
+                  <div class="live-zone" data-zone="kutira"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>NEAR KUTIRA</b><small>garden</small></div>
+                  <div class="live-zone" data-zone="ground"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>NEAR GROUND</b><small>garden</small></div>
+                  <div class="live-zone" data-zone="bus-stand"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>NEAR BUS STAND</b><small>garden</small></div>
+                  <div class="live-zone" data-zone="hospital-block"><i class="meter-dot">M</i><span class="flow-drop" aria-hidden="true"></span><span class="zone-sprout">♧</span><b>NEAR HOSPITAL</b><small>block</small></div>
+                </div>
+                <div class="live-gsm">GSM <span>⌁</span><small>request signal</small></div>
+              </div>
+              <div class="progress-wrap"><div class="progress-label"><span id="progressText">No active watering request</span><strong id="progressPercent">0%</strong></div><div class="progress-track"><span id="progressBar"></span></div></div>
+            </div>
+            <div class="live-metrics"><div><small>SELECTED ZONE</small><strong id="selectedZoneReadout">Main building garden</strong></div><div><small>DEMO DELIVERY</small><strong><span id="deliveredReadout">0</span> <small>L</small></strong></div><div><small>LAST DELIVERY</small><strong id="lastReading">—</strong></div></div>
           </section>
 
-          <section class="panel dashboard-panel" aria-labelledby="dashboard-title">
-            <div class="panel-top"><div><div class="panel-kicker">03 / SHARED RECORD</div><h3 id="dashboard-title">Water, accounted for.</h3></div><span class="panel-icon panel-icon-soft">↗</span></div>
-            <div class="water-total"><div><span>COMMUNITY USE TODAY</span><b id="us">0 <small>L</small></b></div><div class="drop-icon">💧</div></div>
-            <div class="resource-cards"><div class="resource-card"><div><span>BATTERY CHARGE</span><b id="batteryLevel">60%</b></div><div class="resource-track"><i id="batteryBar"></i></div><small id="batteryStatus">Stored solar energy · 4.8 / 8 kWh</small></div><div class="resource-card"><div><span>SHARED TANK</span><b id="tankLevel">8,400 L</b></div><div class="resource-track tank-track"><i id="tankBar"></i></div><small id="tankStatus">of 12,000 L capacity</small></div></div><div class="source-line"><span>Approved source reserve</span><b id="sourceLevel">24,000 L</b></div>
-            <div class="capacity-label"><span>Village daily delivery plan</span><b id="capacityText">0%</b></div><div class="capacity-bar"><i id="ub"></i></div><div class="capacity-scale"><span>0 L</span><span>15,600 L</span></div>
-            <div class="allocation-title"><b>All 13 farm balances</b><span>metered litres</span></div><div class="allocation-list" id="balanceList" aria-label="Water balance for all thirteen farms"></div>
-            <div class="transfer-tools"><label class="sr-only" for="transferTarget">Choose a farm to receive a water entitlement transfer</label><select id="transferTarget"></select><button id="transferWater" class="transfer-button" type="button"><span>⇄</span> Transfer 600 L</button></div>            <div class="surplus-box"><div><b>Surplus solar power</b><small id="surplusValue">0.0 kWh available</small></div><button id="sharePower" type="button">Share 0.5 kWh with village</button></div>
-            <div class="village-use"><span>Village loads served</span><b id="villageEnergy">0.0 kWh</b></div>
-            <div class="activity-heading"><b>Activity log</b><button id="clearLog" type="button">Clear</button></div><ol id="log" aria-live="polite"><li class="empty-log">Your demo activity will appear here.</li></ol>
+          <section id="records" class="record-panel panel" aria-labelledby="recordsTitle">
+            <div class="panel-title"><div><span class="step-num">03</span><h3 id="recordsTitle">Usage record</h3></div><button class="button button-text clear-button" id="clearLogButton" type="button">Clear log</button></div>
+            <div class="record-summary"><div><small>DEMO WATER DELIVERED</small><strong><span id="totalLitres">0</span><small> L</small></strong></div><div class="droplet">●</div></div>
+            <div class="zone-totals" id="zoneTotals"></div>
+            <div class="activity-heading"><strong>Recent activity</strong><span>SIMULATED</span></div>
+            <ul class="activity-list" id="activityList" aria-live="polite"><li class="empty-log">A simulated request and meter record will appear here.</li></ul>
+            <div class="record-note"><b>How GSM fits:</b> a real GSM module would pass a registered staff SMS or call request to a controller. This demo only shows that flow on screen.</div>
           </section>
         </div>
-        <div class="simulation-disclaimer"><span>ⓘ</span><p><b>Concept simulation only.</b> GSM calling, caller recognition, pump hardware, battery charging, valves and meters are simulated in this browser. All equipment values are illustrative. A real system needs a site survey, water permission, electrical protection, farmer consent and a trained installer.</p></div>
-      </div>
-    </section>
+      </section>
 
-    <section class="hardware-section wrap" id="hardware">
-      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> HOW THE REAL SYSTEM COULD WORK</div><h2>From missed call<br>to <span>measured water.</span></h2></div><p>The website simulates the flow. A field installation would need these physical components and fail-safe rules before controlling a real pump.</p></div>
-      <div class="hardware-flow">
-        <article><span class="hw-step">01</span><div class="hw-icon">☀</div><h3>Generate & store</h3><p>Solar panels feed a charge controller, then a battery with a battery-management system. The controller reports state of charge and protects the battery.</p><small>PV ARRAY · MPPT · BATTERY · BMS</small></article>
-        <span class="hw-arrow">→</span>
-        <article><span class="hw-step">02</span><div class="hw-icon">⌁</div><h3>Identify the caller</h3><p>A GSM modem receives the incoming call and caller ID. The controller accepts only a registered number, checks its turn and allocation, then rejects unknown or blocked numbers.</p><small>GSM MODEM · WHITELIST · CONTROLLER</small></article>
-        <span class="hw-arrow">→</span>
-        <article><span class="hw-step">03</span><div class="hw-icon">◉</div><h3>Open one farm line</h3><p>A protected motor contactor starts the pump and opens that farmer’s solenoid valve. A flow meter measures delivery; a tank-level sensor prevents dry running.</p><small>PUMP · VALVE · FLOW METER · LEVEL SENSOR</small></article>
-        <span class="hw-arrow">→</span>
-        <article><span class="hw-step">04</span><div class="hw-icon">↗</div><h3>Record & reply</h3><p>The controller logs caller, start/stop time, meter reading, litres and battery level. It can send a confirmation SMS if the GSM network supports outbound messages.</p><small>USAGE LOG · SMS RECEIPT · AUDIT TRAIL</small></article>
-      </div>
-      <div class="surplus-guidance"><div class="surplus-symbol">↗</div><div><h3>Put genuine surplus to work</h3><p>When the battery is full and the pump is idle, surplus solar power can serve village loads such as lights, phone charging or a community cold room. Grid export or sale requires a suitable connection, metering, agreement and local approval. Unused stored water can be reallocated to another consenting farmer under the village’s water-sharing rules; the meter records the transfer and final delivery.</p></div></div>
-    </section>
 
-      </main>
-  <footer class="footer wrap"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 40 40"><circle cx="27" cy="12" r="7" fill="currentColor"/><path d="M5 27c6-8 12-8 18 0s10 8 15 0v6H5z" fill="currentColor"/></svg></span><span>sunshare<span class="brand-period">.</span><small>POWERING EVERY DROP</small></span></a><p>Interactive concept simulation · Values are illustrative.</p><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP ↑</a><small>© SunShare concept</small></footer>
-  <script src="app.js"></script>
+      <div class="disclaimer"><span>i</span><p><strong>Concept simulation only.</strong> The request, pump, water flow and meter are animated in this page. No real GSM messages or irrigation equipment are connected; confirm campus approval, water quality and safe pipe routes before any physical pilot.</p></div>
+    </main>
+    <footer><span>SUNSHARE CAMPUS · CONCEPT DEMO</span><a href="index.html">Back to overview ↑</a></footer>
+  </div>
 </body>
 </html>
