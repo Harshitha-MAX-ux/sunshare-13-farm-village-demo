@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c302a">
+  <title>SunShare Campus | Irrigation Concept Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="SunShare Campus home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span><strong>sunshare<span class="brand-dot">.</span></strong><small>CAMPUS WATERING CONCEPT</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#system">System map</a>
+        <a href="demo.html#demo">Try the demo</a>
+        <a href="demo.html#records">Usage record</a>
+      </nav>
+      <span class="demo-badge"><i></i> CONCEPT SIMULATION</span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> MIT MYSORE · CAMPUS GARDENS</p>
+          <h1>Water every green space<br><em>with a clearer plan.</em></h1>
+          <p class="hero-text">A concept for coordinating solar-powered irrigation across six campus garden zones—with a record of water delivered to the selected zone.</p>
+          <a class="primary-link" href="demo.html#demo">Explore the demo <span aria-hidden="true">↓</span></a>
+          <p class="hero-note">Proposed idea only. Campus water sources, permissions and pipe routes need review.</p>
+        </div>
+        <div class="hero-art" aria-label="Illustration of solar panels powering a shared pump for campus gardens">
+          <div class="sun"></div>
+          <div class="art-cloud cloud-one"></div>
+          <div class="art-cloud cloud-two"></div>
+          <div class="art-building"><div class="building-roof"></div><div class="building-grid"></div><div class="building-door"></div></div>
+          <div class="art-panel"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="art-pump"><span class="pump-knob"></span><span class="pump-body"></span><span class="pump-foot"></span></div>
+          <div class="art-tank"><span class="tank-water"></span><b>SHARED<br>TANK</b></div>
+          <div class="art-pipe pipe-a"></div><div class="art-pipe pipe-b"></div><div class="art-pipe pipe-c"></div>
+          <div class="art-hill hill-back"></div><div class="art-hill hill-front"></div>
+          <div class="garden garden-a"><i></i><i></i><i></i><i></i></div>
+          <div class="garden garden-b"><i></i><i></i><i></i><i></i></div>
+          <div class="garden garden-c"><i></i><i></i><i></i><i></i></div>
+          <div class="art-tag tag-source">SOLAR POWER</div>
+          <div class="art-tag tag-zone">GARDEN ZONES</div>
+          <div class="art-caption">Shared water · zone by zone</div>
+        </div>
+      </section>
+
+      <section class="stat-strip" aria-label="Concept summary">
+        <div><span class="stat-icon">☀</span><span><small>ENERGY IDEA</small><strong>Solar-powered pumping</strong></span></div>
+        <div><span class="stat-icon drop">●</span><span><small>WATER DELIVERY</small><strong>Separate campus zones</strong></span></div>
+        <div><span class="stat-icon record">▤</span><span><small>VISIBILITY</small><strong>Metered use records</strong></span></div>
+        <div><span class="stat-icon phone">⌁</span><span><small>STAFF ACCESS</small><strong>Proposed GSM requests</strong></span></div>
+      </section>
+
+      <section id="system" class="section-block">
+        <div class="section-head">
+          <div><p class="eyebrow">THE PROPOSED SETUP</p><h2>One shared source. <em>Small zones, clearly tracked.</em></h2></div>
+          <p class="section-aside">The diagram is illustrative. A facilities survey must confirm the water source, safe pipe paths, drainage and meter locations.</p>
+        </div>
+        <div class="system-card">
+          <div class="system-card-head"><div><span class="live-dot"></span> CAMPUS PIPE MAP <span class="small-muted">· illustrative route</span></div><span class="map-chip">6 example zones</span></div>
+          <div class="map-scroll">
+            <svg class="campus-map" viewBox="0 0 1120 460" role="img" aria-labelledby="mapTitle mapDesc">
+              <title id="mapTitle">Illustrative SunShare campus irrigation map</title>
+              <desc id="mapDesc">Solar panels feed a pump and optional tank. A main pipe branches through a valve and meter to six illustrative campus garden zones: main building garden, main building entrance, near Kutira, near ground, near bus stand and near hospital block.</desc>
+              <defs>
+                <linearGradient id="mapSky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e5f4ed"/><stop offset="1" stop-color="#f8f7e9"/></linearGradient>
+                <linearGradient id="panelBlue" x1="0" x2="1"><stop stop-color="#245d70"/><stop offset="1" stop-color="#173e4e"/></linearGradient>
+                <marker id="pipeArrow" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#2f9aa6"/></marker>
+              </defs>
+              <rect x="0" y="0" width="1120" height="460" rx="22" fill="url(#mapSky)"/>
+              <path d="M0 290 Q180 238 355 286 T715 277 T1120 270 V460 H0Z" fill="#d8e7c2"/>
+              <path d="M0 344 Q185 300 370 336 T760 326 T1120 319 V460 H0Z" fill="#8bad7c"/>
+              <path d="M0 400 Q200 365 405 394 T810 388 T1120 370 V460 H0Z" fill="#568369"/>
+              <circle cx="84" cy="74" r="34" fill="#f6c95e"/><g stroke="#f6c95e" stroke-width="5"><path d="M84 20v-13M84 141v-13M30 74H17M151 74h-13M46 36 36 26M132 122l-10-10M46 112l-10 10M132 26l-10 10"/></g>
+              <g class="map-building"><rect x="825" y="74" width="235" height="152" rx="10" fill="#fffefa" stroke="#c9d8cb" stroke-width="4"/><path d="M810 76 942 30l130 46Z" fill="#c98466"/><rect x="921" y="155" width="42" height="71" rx="4" fill="#dbe9e8"/><g fill="#b7d5d5"><rect x="850" y="99" width="28" height="27"/><rect x="892" y="99" width="28" height="27"/><rect x="974" y="99" width="28" height="27"/><rect x="1017" y="99" width="27" height="27"/><rect x="850" y="144" width="28" height="27"/><rect x="892" y="144" width="28" height="27"/></g><text x="943" y="58" text-anchor="middle" class="map-label">CAMPUS BUILDING</text></g>
+              <g class="map-panels" transform="translate(52 178)"><path d="M0 0 118-18l28 76-122 20Z" fill="url(#panelBlue)" stroke="#a7ccca" stroke-width="5"/><path d="m35-5 17 74M74-11l18 73M8 24l126-18M15 48l128-18" stroke="#8ac2c0" stroke-width="4"/><path d="M26 82v25M111 66v28M16 108h112" stroke="#45674f" stroke-width="7" stroke-linecap="round"/><text x="66" y="132" text-anchor="middle" class="map-label">SOLAR ARRAY</text></g>
+              <g class="map-pump" transform="translate(248 202)"><rect x="20" y="20" width="85" height="56" rx="17" fill="#1f5261"/><circle cx="47" cy="48" r="20" fill="#83c5be" stroke="#174550" stroke-width="5"/><rect x="82" y="34" width="49" height="29" rx="7" fill="#2d7780"/><path d="M38 80v22M104 77v25M20 102h108" stroke="#435f4a" stroke-width="8" stroke-linecap="round"/><text x="74" y="130" text-anchor="middle" class="map-label">PUMP</text></g>
+              <g class="map-tank" transform="translate(425 134)"><path d="M10 24Q10 0 72 0t62 24v106q-62 30-124 0Z" fill="#e9fbf9" stroke="#477e78" stroke-width="6"/><path d="M12 73Q72 57 132 73v58q-60 27-120 0Z" fill="#86d0d1" opacity=".9"/><ellipse cx="72" cy="24" rx="62" ry="20" fill="#f7fffe" stroke="#477e78" stroke-width="6"/><path d="M23 142v33M121 142v33M3 176h140" stroke="#526c5c" stroke-width="7"/><text x="72" y="202" text-anchor="middle" class="map-label">OPTIONAL TANK</text></g>
+              <path class="main-pipe" d="M379 242H492V300H1065" fill="none" stroke="#2f9aa6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pipeArrow)"/>
+              <path class="source-link" d="M144 224H208" fill="none" stroke="#e6b34b" stroke-width="9" marker-end="url(#pipeArrow)"/>
+              <g class="control-link"><path d="M528 342H690" stroke="#627fce" stroke-width="4" stroke-dasharray="9 8"/><rect x="552" y="319" width="118" height="47" rx="14" fill="#fff" stroke="#a8b8e0" stroke-width="3"/><text x="611" y="339" text-anchor="middle" class="map-label">GSM / STAFF</text><text x="611" y="357" text-anchor="middle" class="map-sub">REQUEST CHECK</text></g>
+              <g class="zones">
+                <g transform="translate(545 300)"><path d="M0 0v-47" stroke="#2f9aa6" stroke-width="8"/><circle cx="0" cy="-58" r="17" fill="#fff" stroke="#54938d" stroke-width="5"/><text x="0" y="-53" text-anchor="middle" class="meter-number">M</text><path d="M-38-143h76v45h-76z" fill="#f4faf0" stroke="#9bc18f" stroke-width="3"/><path d="M-26-108q8-36 17 0M-4-108q9-45 18 0M16-108q7-28 13 0" fill="none" stroke="#65a265" stroke-width="5"/><text x="0" y="27" text-anchor="middle" class="map-zone-name"><tspan x="0">MAIN BUILDING</tspan><tspan x="0" dy="13">GARDEN</tspan></text></g>
+                <g transform="translate(645 300)"><path d="M0 0v-47" stroke="#2f9aa6" stroke-width="8"/><circle cx="0" cy="-58" r="17" fill="#fff" stroke="#54938d" stroke-width="5"/><text x="0" y="-53" text-anchor="middle" class="meter-number">M</text><path d="M-38-143h76v45h-76z" fill="#f4faf0" stroke="#9bc18f" stroke-width="3"/><path d="M-27-105q8-31 17 0m5 0q8-41 17 0m5 0q7-28 13 0" fill="none" stroke="#579e57" stroke-width="5"/><text x="0" y="27" text-anchor="middle" class="map-zone-name"><tspan x="0">MAIN BUILDING</tspan><tspan x="0" dy="13">ENTRANCE</tspan></text></g>
+                <g transform="translate(745 300)"><path d="M0 0v-47" stroke="#2f9aa6" stroke-width="8"/><circle cx="0" cy="-58" r="17" fill="#fff" stroke="#54938d" stroke-width="5"/><text x="0" y="-53" text-anchor="middle" class="meter-number">M</text><path d="M-38-143h76v45h-76z" fill="#f4faf0" stroke="#9bc18f" stroke-width="3"/><path d="M-25-109v-26m17 26v-33m17 33v-28m16 28v-35" stroke="#68a657" stroke-width="5"/><text x="0" y="27" text-anchor="middle" class="map-zone-name"><tspan x="0">NEAR</tspan><tspan x="0" dy="13">KUTIRA</tspan></text></g>
+                <g transform="translate(845 300)"><path d="M0 0v-47" stroke="#2f9aa6" stroke-width="8"/><circle cx="0" cy="-58" r="17" fill="#fff" stroke="#54938d" stroke-width="5"/><text x="0" y="-53" text-anchor="middle" class="meter-number">M</text><path d="M-38-143h76v45h-76z" fill="#f4faf0" stroke="#9bc18f" stroke-width="3"/><path d="M-29-111h58M-22-129h44" stroke="#84aa65" stroke-width="9" stroke-linecap="round"/><text x="0" y="27" text-anchor="middle" class="map-zone-name"><tspan x="0">NEAR</tspan><tspan x="0" dy="13">GROUND</tspan></text></g>
+                <g transform="translate(945 300)"><path d="M0 0v-47" stroke="#2f9aa6" stroke-width="8"/><circle cx="0" cy="-58" r="17" fill="#fff" stroke="#54938d" stroke-width="5"/><text x="0" y="-53" text-anchor="middle" class="meter-number">M</text><path d="M-38-143h76v45h-76z" fill="#f4faf0" stroke="#9bc18f" stroke-width="3"/><path d="M-29-111v-23m19 23v-33m19 33v-27m17 27v-34" stroke="#68a657" stroke-width="5"/><text x="0" y="27" text-anchor="middle" class="map-zone-name"><tspan x="0">NEAR BUS</tspan><tspan x="0" dy="13">STAND</tspan></text></g>
+                <g transform="translate(1045 300)"><path d="M0 0v-47" stroke="#2f9aa6" stroke-width="8"/><circle cx="0" cy="-58" r="17" fill="#fff" stroke="#54938d" stroke-width="5"/><text x="0" y="-53" text-anchor="middle" class="meter-number">M</text><path d="M-38-143h76v45h-76z" fill="#f4faf0" stroke="#9bc18f" stroke-width="3"/><path d="M-28-108q8-36 17 0M-5-108q9-45 18 0M17-108q7-28 13 0" fill="none" stroke="#65a265" stroke-width="5"/><text x="0" y="27" text-anchor="middle" class="map-zone-name"><tspan x="0">NEAR HOSPITAL</tspan><tspan x="0" dy="13">BLOCK</tspan></text></g>
+              </g>
+              <g class="legend"><circle cx="45" cy="433" r="8" fill="#2f9aa6"/><text x="62" y="439" class="map-sub">Main / branch pipe</text><circle cx="260" cy="433" r="10" fill="#fff" stroke="#54938d" stroke-width="4"/><text x="280" y="439" class="map-sub">Zone meter</text><path d="M450 433h38" stroke="#627fce" stroke-width="4" stroke-dasharray="7 5"/><text x="498" y="439" class="map-sub">Request signal (concept)</text></g>
+            </svg>
+          </div>
+          <div class="map-foot"><span>Water source: <strong>pending campus review</strong></span><span>Pipe paths and indoor drainage must be checked on site.</span></div>
+        </div>
+      </section>
+
+      <section class="implementation-notes">
+        <div class="note-heading"><p class="eyebrow">BEFORE A REAL CAMPUS PILOT</p><h2>Confirm the details <em>with campus facilities.</em></h2></div>
+        <div class="note-grid">
+          <article><span>01</span><div><h3>Choose a suitable water source</h3><p>Check treated campus water, harvested rainwater or another approved supply. Test water quality for each intended use.</p></div></article>
+          <article><span>02</span><div><h3>Map safe pipe routes</h3><p>Include building entry, indoor planter drainage, footpaths, accessible shut-off valves and meter positions.</p></div></article>
+          <article><span>03</span><div><h3>Design for each space</h3><p>Small strips and indoor planters may need low-flow drip lines or hand watering rather than sprinklers.</p></div></article>
+        </div>
+      </section>
+      <div class="disclaimer"><span>ⓘ</span><p><strong>Concept simulation only.</strong> No solar panels, pump, GSM/SMS service, tank, valves or meters are connected. Water volumes are illustrative. Physical design needs campus approval, a site survey and qualified plumbing/electrical professionals.</p></div>
+    </main>
+    <footer><span>sunshare<span class="brand-dot">.</span> · CAMPUS IRRIGATION CONCEPT</span><a href="#top">Back to top ↑</a></footer>
+  </div>
+  <script>
+    if (location.hash === '#demo' || location.hash === '#records') {
+      location.replace(`demo.html${location.hash}`);
+    }
+  </script>
+</body>
+</html>
